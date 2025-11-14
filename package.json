@@ -1,0 +1,43 @@
+{
+  "name": "hello-world-extension",
+  "displayName": "Hello World Extension",
+  "description": "Простое расширение, которое добавляет кнопку Hello World в статусную строку",
+  "version": "1.0.0",
+  "publisher": "MiniMax Agent",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "helloWorld.sayHello",
+        "title": "Hello World"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "helloWorld.sayHello",
+        "key": "ctrl+shift+h",
+        "mac": "cmd+shift+h"
+      }
+    ]
+  },
+  "activationEvents": [
+    "onCommand:helloWorld.sayHello"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "echo 'JavaScript extension, no compilation needed'",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "install-extension": "code --install-extension hello-world-extension-1.0.0.vsix",
+    "test": "node ./src/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "mocha": "^10.0.0"
+  }
+}
